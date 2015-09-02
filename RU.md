@@ -25,15 +25,23 @@ sqtd использует стандартный вид журнала прок�
 
 squid.conf
 
- `...`
- `auth_param ntlm program /usr/bin/ntlm_auth --helper-protocol=squid-2.5-ntlmssp `
- `auth_param ntlm children 200  `
- `auth_param ntlm keep_alive on`
- `...`
- `external_acl_type  SQTD_ACL_TYPE ttl=30 negative_ttl=30 %LOGIN /usr/sbin/sqtc -l `
- `acl SQTD_ACL external SQTD_ACL_TYPE`
- `http_access allow SQTD_ACL `
- `...`
+`...`
+
+`auth_param ntlm program /usr/bin/ntlm_auth --helper-protocol=squid-2.5-ntlmssp`
+
+`auth_param ntlm children 200  `
+
+`auth_param ntlm keep_alive on`
+
+`...`
+
+`external_acl_type  SQTD_ACL_TYPE ttl=30 negative_ttl=30 %LOGIN /usr/sbin/sqtc -l`
+
+`acl SQTD_ACL external SQTD_ACL_TYPE`
+
+`http_access allow SQTD_ACL`
+
+`...`
 
 В первой группе строк сконфигурирована схема авторизации ntlm. Поскольку **sqtd **будет проверять пользователей на принадлежность к той или иной группе, возможно не указывать доменную группу, которой разрешен доступ в интернет( параметр --require-membership-of).
 
